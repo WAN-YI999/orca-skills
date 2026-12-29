@@ -1,0 +1,2 @@
+cue_id,start_seconds,end_seconds,text_id,scene,asset_ids,review_status
+C001,0.0,2.0,TEXT_PLACEHOLDER_1,原创抽象图形,ASSET_PLACEHOLDER,pending

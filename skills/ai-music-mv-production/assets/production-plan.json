@@ -1,0 +1,34 @@
+{
+  "example": true,
+  "method": "sound_default",
+  "method_basis": "",
+  "explicit_provider": "",
+  "protected_reconstruction": false,
+  "assets": [
+    {
+      "id": "original-placeholder",
+      "origin": "original",
+      "rights": "verified",
+      "scope": "private",
+      "evidence": "Example only; no actual media"
+    }
+  ],
+  "voice": {
+    "identity_target": false,
+    "consent": "verified",
+    "scope": "private"
+  },
+  "qa": {
+    "rights": false,
+    "lyrics": false,
+    "sync": false,
+    "audio": false,
+    "video": false,
+    "human": false
+  },
+  "release": {
+    "master_sha256": "",
+    "approved_master_sha256": "",
+    "approved": false
+  }
+}
