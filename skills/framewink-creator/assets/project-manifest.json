@@ -1,0 +1,85 @@
+{
+  "project": {
+    "id": "demo-arithmetic",
+    "mode": "educational",
+    "target_seconds": 8,
+    "platform": "example",
+    "timezone": "Asia/Shanghai"
+  },
+  "claims": [
+    {
+      "id": "calc-1",
+      "kind": "calculation",
+      "claim": "2 + 3 = 5",
+      "status": "verified",
+      "evidence": "python -c 'assert 2 + 3 == 5'",
+      "checked_at": "2026-01-01T08:00:00+08:00"
+    }
+  ],
+  "assets": [
+    {
+      "id": "original-geometry",
+      "kind": "visual",
+      "origin": "assets/animation-demo.html：独立原创SVG几何",
+      "rights": "original",
+      "scope": "public",
+      "attribution": "原创模板"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3,
+      "claims": [
+        "calc-1"
+      ],
+      "assets": [
+        "original-geometry"
+      ]
+    },
+    {
+      "id": "demo",
+      "start": 3,
+      "end": 8,
+      "claims": [
+        "calc-1"
+      ],
+      "assets": [
+        "original-geometry"
+      ]
+    }
+  ],
+  "export": {
+    "filename": null,
+    "sha256": null,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "subtitles": "burned-in"
+  },
+  "qa": {
+    "full_decode_pass": false,
+    "visual_review_pass": false,
+    "audio_review_pass": false,
+    "subtitle_review_pass": false,
+    "content_review_pass": false,
+    "cover_review_pass": false
+  },
+  "publication": {
+    "target": null,
+    "title": "加法教程测试",
+    "topics": [
+      "教育"
+    ],
+    "visibility": "public",
+    "scheduled_at": null,
+    "ai_disclosure": "not-reviewed",
+    "covers": [],
+    "chapters": [],
+    "status": "draft",
+    "approved_at": null,
+    "approved_fingerprint": null,
+    "publish_mode": null
+  }
+}

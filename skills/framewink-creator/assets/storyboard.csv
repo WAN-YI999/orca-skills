@@ -1,0 +1,3 @@
+scene_id,start_s,end_s,narration,subtitle,visual_action,evidence_ids,asset_ids,sfx_cue,transition,qa
+hook,0,3,什么是加法？,什么是加法？,原创数据角色从画面左侧入场,calc-1,original-geometry,,camera_hold,关键问题可见
+demo,3,8,输入二与三得到五,输入 2 和 3 得到 5,卡片数值传给运算器并显示结果,calc-1,original-geometry,optional-original-click,clean_cut,计算结果与配音对齐

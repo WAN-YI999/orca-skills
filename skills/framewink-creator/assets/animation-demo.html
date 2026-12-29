@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原创数据动画示例</title>
+<style>body{margin:0;background:#142437;display:grid;place-items:center;min-height:100vh;font-family:system-ui,sans-serif}svg{width:min(100vw,960px);height:auto}button,input{margin:8px}#controls{color:#fff;display:flex;align-items:center}</style>
+<svg viewBox="0 0 960 540" role="img" aria-label="数值2与3传给运算角色，返回5，随后显示输出">
+<rect width="960" height="540" rx="20" fill="#182b42"/>
+<text x="54" y="60" fill="#dbeafe" font-size="29" font-weight="bold">从输入到结果 · 2 + 3</text>
+<g id="a"><rect x="65" y="163" width="135" height="100" rx="19" fill="#f3b970"/><text x="132" y="184" text-anchor="middle" fill="#273549" font-size="13">输入 A</text><text x="132" y="233" text-anchor="middle" font-size="42" font-weight="bold">2</text></g>
+<g id="b"><rect x="65" y="298" width="135" height="100" rx="19" fill="#83cfbd"/><text x="132" y="319" text-anchor="middle" fill="#273549" font-size="13">输入 B</text><text x="132" y="368" text-anchor="middle" font-size="42" font-weight="bold">3</text></g>
+<path d="M215 212L395 273M215 350L395 273M550 273h132" stroke="#7994bd" stroke-width="4" fill="none" stroke-dasharray="10 7"/>
+<g id="operator" opacity=".35"><rect x="395" y="211" width="155" height="124" rx="20" fill="#93b8f6"/><text x="472" y="268" text-anchor="middle" font-size="42">+</text><text x="472" y="300" text-anchor="middle" font-size="17">运算</text></g>
+<g id="ret" opacity="0"><rect x="683" y="211" width="145" height="124" rx="20" fill="#a9d9a0"/><text x="755" y="250" text-anchor="middle" font-size="15">返回值</text><text x="755" y="300" text-anchor="middle" font-size="42" font-weight="bold">5</text></g>
+<text x="480" y="466" id="caption" text-anchor="middle" fill="#fff" font-size="23">输入纸条：2 和 3</text>
+</svg>
+<div id="controls"><button id="play">播放 / 重播</button><label>时间 <input id="seek" type="range" min="0" max="8" step=".01" value="0"></label><span id="time">0.00s</span></div>
+<script>
+const fps=30, by=id=>document.getElementById(id), clamp=x=>Math.min(1,Math.max(0,x)), smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function drawFrame(t){const x=smooth((t-1)/2), y=smooth((t-3.4)/.7), z=smooth((t-4.2)/.7);
+by('a').setAttribute('transform','translate('+155*x+' '+95*x+') scale('+(1-.24*x)+')');
+by('b').setAttribute('transform','translate('+155*x+' '+(-23*x)+') scale('+(1-.24*x)+')');
+by('operator').setAttribute('opacity',.35+.65*y); by('ret').setAttribute('opacity',z);
+by('caption').textContent=t<1?'输入纸条：2 和 3':t<3.4?'将数值传入运算器':t<4.2?'计算 2 + 3 = 5':t<6.5?'return：把结果 5 返回给调用者':'print：显示结果 5（不是 return 本身在打印）';
+by('seek').value=t;by('time').textContent=t.toFixed(2)+'s';}
+let raf=0; function play(){cancelAnimationFrame(raf);const start=performance.now(); function tick(now){let t=Math.min(8,(now-start)/1000); drawFrame(Math.floor(t*fps)/fps); if(t<8) raf=requestAnimationFrame(tick)} raf=requestAnimationFrame(tick)}
+by('play').onclick=play;by('seek').oninput=e=>{cancelAnimationFrame(raf);drawFrame(Number(e.target.value))};drawFrame(0);
+</script></html>
